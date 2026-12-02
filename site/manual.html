@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manual do Usuário — DropTche</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.55;
+      font-size: 10.5pt;
+    }
+
+    .cover {
+      border-radius: 14px;
+      padding: 26px 28px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      margin-bottom: 22px;
+      border-left: 6px solid #38bdf8;
+    }
+
+    .cover-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15pt;
+      color: #0f172a;
+    }
+
+    .cover h1 {
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .cover p {
+      color: #cbd5e1;
+      font-size: 10.5pt;
+      margin-top: 4px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 8.5pt;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    h2 {
+      font-size: 13.5pt;
+      font-weight: 750;
+      color: #0f172a;
+      margin: 20px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #e2e8f0;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 12px 0 6px;
+      page-break-after: avoid;
+    }
+
+    p { margin-bottom: 8px; color: #334155; }
+
+    ul, ol {
+      margin: 6px 0 12px 20px;
+      color: #334155;
+    }
+
+    li { margin-bottom: 5px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.2pt;
+      background: #f1f5f9;
+      color: #0369a1;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+      page-break-inside: avoid;
+    }
+
+    .box-info {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .box-warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.5pt;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <div class="cover-top">
+      <div class="logo">DT</div>
+      <div>
+        <h1>Manual do Usuário — DropTche</h1>
+        <p>Transferência de arquivos 100% local entre iPhone, Mac, Windows e Android</p>
+      </div>
+    </div>
+    <div class="badge-row">
+      <span class="badge">Versão 0.2.0</span>
+      <span class="badge">Rede Local (Sem Nuvem)</span>
+      <span class="badge">Sem Limite de Tamanho</span>
+      <span class="badge">Gratuito</span>
+    </div>
+  </div>
+
+  <h2>1. Visão Geral e Requisitos</h2>
+  <p>
+    O <strong>DropTche</strong> transforma o seu computador Windows em um receptor/servidor local rápido e seguro.
+    Os demais dispositivos (iPhone, iPad, Mac e Android) conectam-se diretamente a ele pela sua rede Wi-Fi interna,
+    sem precisar enviar arquivos para a internet e sem limite de tamanho.
+  </p>
+  <ul>
+    <li><strong>Mesma rede:</strong> Todos os dispositivos devem estar conectados ao mesmo Wi-Fi ou rede local.</li>
+    <li><strong>Windows 10 ou 11 (64 bits):</strong> Executa o aplicativo receptor (na bandeja do sistema ou como Serviço).</li>
+    <li><strong>iPhone / Mac / Android:</strong> Não exigem instalação de aplicativos de terceiros.</li>
+  </ul>
+
+  <h2>2. Instalação no Windows</h2>
+  <ol>
+    <li>Execute o instalador <code>DropTche-Setup-0.2.0.exe</code>.</li>
+    <li>Durante a instalação, você pode escolher como deseja rodar o DropTche:
+      <ul>
+        <li><strong>Modo Bandeja (Recomendado):</strong> Fica um ícone discreto ao lado do relógio (System Tray). Clique com o botão esquerdo para abrir o painel e com o direito para acessar a pasta <em>Recebidos</em>, ativar <em>Iniciar com o Windows</em> ou <em>Sair</em>. Você recebe notificações nativas sempre que um arquivo chega.</li>
+        <li><strong>Modo Serviço do Windows:</strong> Roda em segundo plano no <code>Services.msc</code> mesmo sem usuário logado (sem ícone na bandeja).</li>
+      </ul>
+    </li>
+    <li>Mantenha marcada a opção <strong>Liberar porta 8080 no Firewall do Windows</strong> para que o celular consiga enxergar o PC.</li>
+  </ol>
+
+  <div class="box box-info">
+    <strong>Onde ficam os arquivos?</strong><br />
+    • <strong>Modo Bandeja:</strong> <code>C:\Users\SeuUsuario\Downloads\DropTche\Recebidos</code> (e <code>Compartilhados</code>)<br />
+    • <strong>Modo Serviço:</strong> <code>C:\Users\Public\Downloads\DropTche\Recebidos</code>
+  </div>
+
+  <h2>3. Como usar no iPhone e Mac</h2>
+  <h3>Opção A: Pelo Navegador (Zero Configuração)</h3>
+  <ol>
+    <li>Abra o painel no Windows (<code>http://localhost:8080/host</code> ou clique no ícone da bandeja).</li>
+    <li>Aponte a câmera do iPhone para o <strong>QR Code</strong> exibido na tela e toque no link para abrir no Safari.</li>
+    <li>Toque na área de envio para selecionar fotos, vídeos ou documentos, ou role para baixar arquivos compartilhados pelo PC.</li>
+  </ol>
+
+  <h3>Opção B: Pelo Menu Compartilhar — estilo AirDrop (Atalho Nativo)</h3>
+  <ol>
+    <li>No iPhone ou Mac, acesse o link do Atalho pronto:<br />
+      <code>https://www.icloud.com/shortcuts/94600ff6b59244b999517dc3d7df14b5</code>
+    </li>
+    <li>Toque em <strong>Configurar Atalho</strong> e cole a URL de upload exibida no painel do seu Windows (na aba <em>Como criar Atalho no iPhone</em>), no formato:<br />
+      <code>http://SEU-IP:8080/api/upload</code> (ex: <code>http://192.168.1.50:8080/api/upload</code>).
+    </li>
+    <li>Pronto! Agora, em qualquer foto, PDF, vídeo ou arquivo, toque em <strong>Compartilhar → DropTche</strong>.</li>
+  </ol>
+
+  <h2>4. Como usar no Android</h2>
+  <ul>
+    <li>Aponte a câmera (ou leitor de QR Code) para o QR Code na tela do Windows e abra no <strong>Google Chrome</strong>.</li>
+    <li><strong>Dica:</strong> No Chrome, toque no menu <code>⋮</code> e escolha <strong>Adicionar à tela inicial</strong> para ter um ícone direto do DropTche, igual a um aplicativo.</li>
+  </ul>
+
+  <h2>5. Recursos do Painel</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Recurso</th>
+        <th>Como funciona</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Texto / Links rápidos</strong></td>
+        <td>Envie links, senhas ou textos curtos entre o celular e o PC em tempo real, com botão <em>Copiar</em> e <em>Abrir</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Baixar tudo (.zip)</strong></td>
+        <td>Empacota todos os arquivos da lista em um único arquivo <code>.zip</code> na hora, sem ocupar espaço extra em disco.</td>
+      </tr>
+      <tr>
+        <td><strong>Exigir aprovação</strong></td>
+        <td>Quando ativado no painel do Windows, exibe um alerta <em>Aceitar / Recusar</em> antes de salvar qualquer arquivo recebido.</td>
+      </tr>
+      <tr>
+        <td><strong>Proteção por PIN</strong></td>
+        <td>Opcional via linha de comando (<code>droptche.exe -pin 1234</code>), exigindo o código para uploads e downloads.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Solução de Problemas</h2>
+  <div class="box box-warn">
+    <strong>O iPhone/Mac/Android não consegue abrir o endereço do Windows:</strong>
+    <ul>
+      <li>Verifique se ambos estão na mesma rede Wi-Fi (e não em rede "Visitantes" com isolamento de clientes).</li>
+      <li>No Windows, confirme o IP atual abrindo <code>http://localhost:8080/host</code>.</li>
+      <li>Se o Windows classificou a rede como Pública ou Domínio, execute no Prompt de Comando (Administrador):<br />
+        <code>netsh advfirewall firewall set rule name="DropTche (HTTP 8080)" new profile=any</code>
+      </li>
+      <li>Se o endereço <code>.local</code> não responder no seu roteador, use sempre o <strong>IP numérico</strong> (ex: <code>192.168.x.x:8080</code>).</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    DropTche v0.2.0 • Manual do Usuário • Uso 100% local e gratuito
+  </div>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropTche — Como criar o Atalho no iPhone / Mac</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">DT</div>
+        <div>
+          <h1>Atalho no iPhone (estilo AirDrop)</h1>
+          <div class="subtitle">Passo a passo detalhado usando o app nativo Atalhos</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="/host" class="btn">← Painel Windows</a>
+        <a href="/" class="btn">Tela de Envio</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-title">Instalação rápida (1 toque via iCloud)</div>
+      <div class="host-grid">
+        <div class="qr-box">
+          <img src="/api/qr.svg?url=https%3A%2F%2Fwww.icloud.com%2Fshortcuts%2F94600ff6b59244b999517dc3d7df14b5" alt="QR Code Atalho DropTche iCloud" />
+        </div>
+        <div>
+          <p class="subtitle" style="margin-bottom: 12px;">
+            Aponte a câmera do iPhone para o QR Code ao lado ou clique no botão abaixo no iPhone/Mac para instalar o atalho pronto. Na tela de configuração, cole uma das URLs do passo 1.
+          </p>
+          <a href="https://www.icloud.com/shortcuts/94600ff6b59244b999517dc3d7df14b5" target="_blank" rel="noopener" class="btn btn-primary">
+            📲 Instalar Atalho DropTche (iCloud)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">1. Copie a URL do seu computador</div>
+      <p class="subtitle" style="margin-bottom: 10px;">
+        Você vai colar uma destas URLs no passo <strong>Obter Conteúdo de URL</strong> do seu iPhone.
+        Se abrir esta página direto no Safari do iPhone, é só tocar em <strong>Copiar</strong>:
+      </p>
+      <div id="upload-urls" class="url-list">
+        <div class="empty">Carregando endereços deste computador...</div>
+      </div>
+      <div class="tip-box">
+        <strong>Dica:</strong> Prefira o endereço com <strong>IP</strong> (ex: <code>192.168...</code>) se o seu roteador não resolver <code>.local</code>, ou use o <code>.local</code> caso o IP do seu PC mude com frequência.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">2. Passo a passo no app Atalhos (iOS / iPhone)</div>
+      <div class="step-list">
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <div class="step-title">Criar um novo atalho</div>
+          </div>
+          <div class="step-body">
+            Abra o app nativo <strong>Atalhos</strong> (Shortcuts) no iPhone e toque no botão <span class="kbd">+</span> no canto superior direito.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <div class="step-title">Dar o nome "DropTche"</div>
+          </div>
+          <div class="step-body">
+            Toque no título no topo da tela (geralmente "Novo Atalho") → escolha <strong>Renomear</strong> → digite <span class="kbd">DropTche</span>.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">3</div>
+            <div class="step-title">Ativar na Folha de Compartilhamento</div>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li>Toque no ícone <span class="kbd">ⓘ</span> (informações) na barra inferior.</li>
+              <li>Ative a chave <strong>Mostrar na Folha de Compartilhamento</strong>.</li>
+              <li>Toque em <strong>OK</strong>.</li>
+              <li>Vai aparecer no topo do atalho: <em>"Receber Qualquer entrada de Folha de Compartilhamento"</em>. (Se aparecer "Imagens e mais...", toque nele e deixe marcado <strong>Todos / Qualquer</strong>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">4</div>
+            <div class="step-title">Adicionar "Repetir com Cada" (para aceitar vários arquivos)</div>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li>Toque em <strong>Adicionar Ação</strong> (ou na barra de busca embaixo).</li>
+              <li>Pesquise por <span class="kbd">Repetir com Cada</span> e toque para adicionar.</li>
+              <li>Garanta que ficou: <strong>Repetir com cada item em <em>Entrada de Atalho</em></strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">5</div>
+            <div class="step-title">Adicionar "Obter Conteúdo de URL"</div>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li>Pesquise por <span class="kbd">Obter Conteúdo de URL</span> e adicione.</li>
+              <li><strong>Importante:</strong> arraste essa ação para ficar <strong>dentro</strong> do bloco <em>Repetir</em> (entre "Repetir com cada item" e "Fim da Repetição").</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">6</div>
+            <div class="step-title">Configurar o envio (a parte mais importante)</div>
+          </div>
+          <div class="step-body">
+            Na ação <strong>Obter Conteúdo de URL</strong>:
+            <ul>
+              <li><strong>URL:</strong> toque em <em>URL</em> e cole o endereço <code>.../api/upload</code> copiado lá em cima.</li>
+              <li>Toque na setinha <span class="kbd">&gt;</span> (ou "Mostrar Mais") ao lado da URL para abrir as opções escondidas.</li>
+              <li><strong>Método:</strong> toque em <em>GET</em> e mude para <span class="kbd">POST</span>.</li>
+              <li><strong>Cabeçalhos:</strong> toque em <strong>Adicionar novo cabeçalho</strong>:
+                <ul>
+                  <li><strong>Chave:</strong> <span class="kbd">X-Filename</span></li>
+                  <li><strong>Texto:</strong> toque no campo → na barra acima do teclado toque em <strong>Item de Repetição</strong> → depois toque no chip azul <em>Item de Repetição</em> que apareceu e escolha <strong>Nome</strong>.</li>
+                </ul>
+              </li>
+              <li><em>(Opcional, só se você iniciou o DropTche com <code>-pin</code>):</em> adicione outro cabeçalho com Chave <span class="kbd">X-DropTche-Pin</span> e Texto com o seu PIN.</li>
+              <li><strong>Corpo da Solicitação:</strong> toque em <em>JSON</em> e mude para <span class="kbd">Formulário</span> (multipart).</li>
+              <li>Toque em <strong>Adicionar novo campo</strong> → escolha <span class="kbd">Arquivo</span>:
+                <ul>
+                  <li><strong>Chave:</strong> <span class="kbd">file</span></li>
+                  <li><strong>Arquivo:</strong> toque em <em>Escolher variável</em> e selecione <span class="kbd">Item de Repetição</span>.</li>
+                </ul>
+              </li>
+              <li><em>(O modo <strong>Formulário</strong> garante que PDFs, fotos, vídeos e documentos do WhatsApp/Safari sejam enviados inteiros e já com o nome e extensão originais!)</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">7</div>
+            <div class="step-title">Adicionar notificação de confirmação</div>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li>Pesquise por <span class="kbd">Mostrar Notificação</span> e coloque <strong>depois</strong> de <em>Fim da Repetição</em>.</li>
+              <li>Escreva: <span class="kbd">Enviado para o DropTche!</span> e toque em <strong>OK</strong> para salvar o atalho.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">3. Como usar no dia a dia</div>
+      <p class="subtitle">
+        Abra uma foto, vídeo ou arquivo no app <strong>Fotos</strong> ou <strong>Arquivos</strong> → toque no botão <strong>Compartilhar</strong> (<span class="kbd">↑</span>) → role a lista para baixo e toque em <strong>DropTche</strong>.
+      </p>
+      <div class="tip-box">
+        <strong>Se der erro no primeiro teste:</strong>
+        <br />1. Confira se o iPhone e o Windows estão no <strong>mesmo Wi-Fi</strong>.
+        <br />2. No Windows, verifique se o <strong>Firewall</strong> permitiu o <code>droptche.exe</code> em Redes Privadas.
+        <br />3. Se estiver usando <code>.local</code> e não conectar, troque a URL no atalho pelo endereço com <strong>IP</strong> (<code>192.168...</code>).
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (async function () {
+      const container = document.getElementById("upload-urls");
+      try {
+        const res = await fetch("/api/info");
+        const info = await res.json();
+        const bases = [...(info.urls || []), info.mdnsUrl].filter(Boolean);
+        if (bases.length === 0) {
+          container.innerHTML = '<div class="empty">Nenhum endereço de rede detectado.</div>';
+          return;
+        }
+        container.innerHTML = "";
+        bases.forEach((base) => {
+          const uploadUrl = base.replace(/\/$/, "") + "/api/upload";
+          const pill = document.createElement("div");
+          pill.className = "url-pill";
+          const span = document.createElement("span");
+          span.textContent = uploadUrl;
+          const btn = document.createElement("button");
+          btn.className = "btn btn-primary";
+          btn.textContent = "Copiar";
+          btn.onclick = () => {
+            navigator.clipboard?.writeText(uploadUrl);
+            btn.textContent = "Copiado!";
+            setTimeout(() => (btn.textContent = "Copiar"), 1500);
+          };
+          pill.append(span, btn);
+          container.appendChild(pill);
+        });
+      } catch (e) {
+        container.innerHTML = '<div class="empty">Erro ao carregar endereços.</div>';
+      }
+    })();
+  </script>
+</body>
+</html>

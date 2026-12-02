@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropTche Host — Painel Local</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">DT</div>
+        <div>
+          <h1>DropTche Host</h1>
+          <div class="subtitle">Pasta local: <code id="base-dir">...</code></div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="/atalho" class="btn btn-primary">📱 Como criar Atalho no iPhone</a>
+        <div id="status-badge" class="badge">● Conectado na rede local</div>
+      </div>
+    </header>
+
+    <section id="pin-card" class="card hidden">
+      <div class="card-title">PIN ativo neste servidor</div>
+      <p class="subtitle">Informe o PIN para gerenciar os arquivos por este painel.</p>
+      <form id="pin-form" class="pin-box">
+        <input id="pin-input" class="pin-input" type="password" inputmode="numeric" placeholder="PIN" required />
+        <button class="btn btn-primary" type="submit">Desbloquear</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Conectar iPhone ou Mac (mesmo Wi-Fi)</div>
+      <div class="host-grid">
+        <div class="qr-box">
+          <img id="qr-img" alt="QR Code DropTche" />
+        </div>
+        <div>
+          <p class="subtitle" style="margin-bottom: 10px;">
+            Aponte a câmera do iPhone para o QR Code ou abra um dos endereços abaixo no Safari:
+          </p>
+          <div id="url-list" class="url-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pending-card" class="card pending-card hidden">
+      <div class="card-title">🔔 Solicitações aguardando sua aprovação</div>
+      <div id="pending-list" class="file-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Arquivos recebidos do iPhone / Mac</span>
+        <div class="nav-links">
+          <label class="toggle-label" title="Exigir clicar em Aceitar antes de salvar arquivos recebidos">
+            <input id="approval-toggle" type="checkbox" />
+            Exigir aprovação
+          </label>
+          <a id="zip-received-btn" class="btn hidden" href="#">📦 Baixar tudo (.zip)</a>
+        </div>
+      </div>
+      <div id="received-list" class="file-list">
+        <div class="empty">Carregando...</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Compartilhar com iPhone / Mac</span>
+        <a id="zip-shared-btn" class="btn hidden" href="#">📦 Baixar tudo (.zip)</a>
+      </div>
+      <div id="dropzone" class="dropzone" style="padding: 24px 16px;">
+        <div class="dropzone-icon">📥</div>
+        <strong>Arraste arquivos aqui para enviar ao iPhone / Mac</strong>
+        <span>Eles aparecerão na hora na tela do Safari</span>
+      </div>
+      <input id="file-input" type="file" multiple />
+      <div id="progress-list" class="progress-list"></div>
+      <div id="shared-list" class="file-list" style="margin-top: 14px;"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Texto / Links rápidos (Clipboard)</div>
+      <form id="note-form" class="note-form">
+        <textarea id="note-input" class="note-input" rows="2" placeholder="Cole um link ou texto aqui para aparecer na hora no iPhone / Mac..."></textarea>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+      </form>
+      <div id="notes-list" class="file-list">
+        <div class="empty">Nenhum texto enviado ainda.</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>DropTche.init("host");</script>
+</body>
+</html>

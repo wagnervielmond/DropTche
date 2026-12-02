@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropTche — Enviar &amp; Receber Local</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">DT</div>
+        <div>
+          <h1>DropTche</h1>
+          <div class="subtitle">Conectado a <strong id="host-name">...</strong> • 100% local</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="/atalho" class="btn">📱 Criar Atalho (AirDrop)</a>
+        <div id="status-badge" class="badge">● Conectado na rede local</div>
+      </div>
+    </header>
+
+    <section id="pin-card" class="card hidden">
+      <div class="card-title">PIN necessário</div>
+      <p class="subtitle">Digite o PIN configurado no computador para enviar ou baixar arquivos.</p>
+      <form id="pin-form" class="pin-box">
+        <input id="pin-input" class="pin-input" type="password" inputmode="numeric" placeholder="PIN" required />
+        <button class="btn btn-primary" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Enviar para <span style="color: var(--accent);">Windows / Host</span></div>
+      <div id="dropzone" class="dropzone">
+        <div class="dropzone-icon">📤</div>
+        <strong>Toque para escolher fotos, vídeos ou arquivos</strong>
+        <span>Ou arraste e solte aqui — sem limite de tamanho</span>
+      </div>
+      <input id="file-input" type="file" multiple />
+      <div id="progress-list" class="progress-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Disponíveis para baixar no iPhone / Mac</span>
+        <a id="zip-shared-btn" class="btn hidden" href="#">📦 Baixar tudo (.zip)</a>
+      </div>
+      <div id="shared-list" class="file-list">
+        <div class="empty">Carregando...</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Texto / Links rápidos (Clipboard)</div>
+      <form id="note-form" class="note-form">
+        <textarea id="note-input" class="note-input" rows="2" placeholder="Cole um link, senha ou texto para enviar ao PC..."></textarea>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+      </form>
+      <div id="notes-list" class="file-list">
+        <div class="empty">Nenhum texto enviado ainda.</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>DropTche.init("client");</script>
+</body>
+</html>
