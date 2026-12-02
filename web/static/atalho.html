@@ -191,8 +191,9 @@
           return;
         }
         container.innerHTML = "";
+        const pinSuffix = info.pin ? `?pin=${encodeURIComponent(info.pin)}` : "";
         bases.forEach((base) => {
-          const uploadUrl = base.replace(/\/$/, "") + "/api/upload";
+          const uploadUrl = base.replace(/\/$/, "") + "/api/upload" + pinSuffix;
           const pill = document.createElement("div");
           pill.className = "url-pill";
           const span = document.createElement("span");

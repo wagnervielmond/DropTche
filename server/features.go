@@ -7,7 +7,9 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
+	"math/big"
 	"mime"
 	"net/http"
 	"os"
@@ -33,6 +35,62 @@ type PendingItem struct {
 	Size      int64     `json:"size"`
 	CreatedAt time.Time `json:"createdAt"`
 	decision  chan bool
+}
+
+type persistedConfig struct {
+	Pin             string `json:"pin"`
+	PinInitialized  bool   `json:"pinInitialized"`
+	RequireApproval bool   `json:"requireApproval"`
+}
+
+func generateRandomPin() string {
+	n, err := rand.Int(rand.Reader, big.NewInt(9000))
+	if err != nil {
+		return "4821"
+	}
+	return fmt.Sprintf("%04d", 1000+n.Int64())
+}
+
+func (s *Server) configPath() string {
+	return filepath.Join(s.cfg.BaseDir, "droptche.json")
+}
+
+func (s *Server) loadOrInitConfig() {
+	var pc persistedConfig
+	data, err := os.ReadFile(s.configPath())
+	if err == nil {
+		_ = json.Unmarshal(data, &pc)
+	}
+
+	if s.cfg.Pin != "" {
+		s.pin = s.cfg.Pin
+	} else if pc.PinInitialized {
+		s.pin = pc.Pin
+	} else {
+		s.pin = generateRandomPin()
+		pc.Pin = s.pin
+		pc.PinInitialized = true
+		if raw, err := json.MarshalIndent(pc, "", "  "); err == nil {
+			_ = os.WriteFile(s.configPath(), raw, 0o600)
+		}
+	}
+
+	if s.cfg.RequireApproval {
+		s.requireApproval = true
+	} else if err == nil {
+		s.requireApproval = pc.RequireApproval
+	}
+}
+
+func (s *Server) saveConfigLocked() {
+	pc := persistedConfig{
+		Pin:             s.pin,
+		PinInitialized:  true,
+		RequireApproval: s.requireApproval,
+	}
+	if raw, err := json.MarshalIndent(pc, "", "  "); err == nil {
+		_ = os.WriteFile(s.configPath(), raw, 0o600)
+	}
 }
 
 func randomID() string {
@@ -125,6 +183,10 @@ func (s *Server) handleDownloadAll(w http.ResponseWriter, r *http.Request) {
 	dir := s.sharedDir
 	zipName := "droptche-compartilhados.zip"
 	if kind == "received" {
+		if !isLocalRequest(r) {
+			http.Error(w, "Acesso permitido apenas localmente", http.StatusForbidden)
+			return
+		}
 		dir = s.receivedDir
 		zipName = "droptche-recebidos.zip"
 	}
@@ -178,21 +240,44 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 	case http.MethodGet:
 		s.mu.Lock()
 		reqApp := s.requireApproval
+		pin := s.pin
 		s.mu.Unlock()
-		writeJSON(w, http.StatusOK, map[string]any{"requireApproval": reqApp})
+		writeJSON(w, http.StatusOK, map[string]any{
+			"requireApproval": reqApp,
+			"pin":             pin,
+			"pinRequired":     pin != "",
+		})
 	case http.MethodPost:
 		var body struct {
-			RequireApproval bool `json:"requireApproval"`
+			RequireApproval *bool   `json:"requireApproval"`
+			Pin             *string `json:"pin"`
+			GeneratePin     bool    `json:"generatePin"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "JSON inválido"})
 			return
 		}
 		s.mu.Lock()
-		s.requireApproval = body.RequireApproval
+		if body.RequireApproval != nil {
+			s.requireApproval = *body.RequireApproval
+		}
+		if body.GeneratePin {
+			s.pin = generateRandomPin()
+		} else if body.Pin != nil {
+			s.pin = strings.TrimSpace(*body.Pin)
+		}
+		s.saveConfigLocked()
+		reqApp := s.requireApproval
+		pin := s.pin
 		s.mu.Unlock()
+
 		s.broadcast("settings_updated")
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "requireApproval": body.RequireApproval})
+		writeJSON(w, http.StatusOK, map[string]any{
+			"ok":              true,
+			"requireApproval": reqApp,
+			"pin":             pin,
+			"pinRequired":     pin != "",
+		})
 	default:
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 	}

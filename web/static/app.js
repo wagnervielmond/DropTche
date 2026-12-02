@@ -176,9 +176,25 @@
             const urlList = document.getElementById("url-list");
             const qrImg = document.getElementById("qr-img");
             const primary = (info.urls && info.urls[0]) || info.mdnsUrl;
-            const qrTarget = info.pinRequired && getPin()
-              ? `${primary}?pin=${encodeURIComponent(getPin())}`
+            const activePin = info.pin || "";
+            const qrTarget = activePin
+              ? `${primary}?pin=${encodeURIComponent(activePin)}`
               : primary;
+
+            const pinBadge = document.getElementById("pin-status-badge");
+            const pinManageInput = document.getElementById("pin-manage-input");
+            if (pinBadge) {
+              if (activePin) {
+                pinBadge.textContent = `🔒 PIN ativo: ${activePin}`;
+                pinBadge.classList.remove("offline");
+              } else {
+                pinBadge.textContent = "🔓 Sem PIN (rede aberta)";
+                pinBadge.classList.add("offline");
+              }
+            }
+            if (pinManageInput && activePin) {
+              pinManageInput.value = activePin;
+            }
 
             if (qrImg) {
               qrImg.src = `/api/qr.svg?url=${encodeURIComponent(qrTarget)}`;
@@ -348,6 +364,36 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ requireApproval: approvalToggle.checked }),
           });
+        });
+      }
+
+      const pinManageForm = document.getElementById("pin-manage-form");
+      const pinManageInput = document.getElementById("pin-manage-input");
+      const genPinBtn = document.getElementById("gen-pin-btn");
+      const disablePinBtn = document.getElementById("disable-pin-btn");
+
+      async function updateHostPin(payload) {
+        await apiFetch("/api/settings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        loadInfo();
+      }
+
+      if (pinManageForm && pinManageInput) {
+        pinManageForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          await updateHostPin({ pin: pinManageInput.value.trim() });
+        });
+      }
+      if (genPinBtn) {
+        genPinBtn.addEventListener("click", () => updateHostPin({ generatePin: true }));
+      }
+      if (disablePinBtn) {
+        disablePinBtn.addEventListener("click", () => {
+          if (pinManageInput) pinManageInput.value = "";
+          updateHostPin({ pin: "" });
         });
       }
 

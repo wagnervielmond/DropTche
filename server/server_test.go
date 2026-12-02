@@ -87,12 +87,12 @@ func TestUploadListDownloadAndPin(t *testing.T) {
 		t.Fatalf("multipart upload failed: status=%d body=%s", rec.Code, rec.Body.String())
 	}
 
-	// 5. Verify files on disk and via /api/files
+	// 5. Verify files on disk and via /api/files (localhost sees received, remote only sees shared)
 	if _, err := os.Stat(filepath.Join(dir, "Recebidos", "teste_atalho.txt")); err != nil {
 		t.Fatalf("expected teste_atalho.txt on disk: %v", err)
 	}
 	req = httptest.NewRequest(http.MethodGet, "/api/files", nil)
-	req.Header.Set("X-DropTche-Pin", "1234")
+	req.RemoteAddr = "127.0.0.1:12345"
 	rec = httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
@@ -105,15 +105,35 @@ func TestUploadListDownloadAndPin(t *testing.T) {
 		t.Fatalf("decode files: %v", err)
 	}
 	if len(listRes.Received) != 2 {
-		t.Fatalf("expected 2 received files, got %d", len(listRes.Received))
+		t.Fatalf("expected 2 received files on localhost, got %d", len(listRes.Received))
 	}
 
-	// 6. Download file
+	// Remote client with valid PIN must NOT see received files
+	req = httptest.NewRequest(http.MethodGet, "/api/files", nil)
+	req.Header.Set("X-DropTche-Pin", "1234")
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if err := json.NewDecoder(rec.Body).Decode(&listRes); err != nil {
+		t.Fatalf("decode remote files: %v", err)
+	}
+	if len(listRes.Received) != 0 {
+		t.Fatalf("expected 0 received files for remote client, got %d", len(listRes.Received))
+	}
+
+	// 6. Download received file: blocked for remote, allowed for localhost
 	req = httptest.NewRequest(http.MethodGet, "/api/download?type=received&name=teste_atalho.txt&pin=1234", nil)
 	rec = httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 for remote received download, got %d", rec.Code)
+	}
+
+	req = httptest.NewRequest(http.MethodGet, "/api/download?type=received&name=teste_atalho.txt", nil)
+	req.RemoteAddr = "127.0.0.1:12345"
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
-		t.Fatalf("download failed: status=%d", rec.Code)
+		t.Fatalf("localhost download failed: status=%d", rec.Code)
 	}
 	if rec.Body.String() != "ola droptche!" {
 		t.Fatalf("unexpected downloaded content: %q", rec.Body.String())
@@ -160,6 +180,7 @@ func TestShortcutExtensionDetection(t *testing.T) {
 
 	for _, tc := range cases {
 		req := httptest.NewRequest(http.MethodPost, "/api/upload", bytes.NewReader(tc.header))
+		req.RemoteAddr = "127.0.0.1:12345"
 		req.Header.Set("X-Filename", tc.name)
 		req.Header.Set("Content-Type", tc.mimeType)
 		rec := httptest.NewRecorder()
@@ -192,6 +213,7 @@ func TestNotesAndZipDownload(t *testing.T) {
 
 	// 1. Post note
 	req := httptest.NewRequest(http.MethodPost, "/api/notes", strings.NewReader(`{"text":"https://exemplo.com","sender":"iPhone"}`))
+	req.RemoteAddr = "127.0.0.1:12345"
 	req.Header.Set("Content-Type", "application/json")
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
@@ -201,6 +223,7 @@ func TestNotesAndZipDownload(t *testing.T) {
 
 	// 2. List notes
 	req = httptest.NewRequest(http.MethodGet, "/api/notes", nil)
+	req.RemoteAddr = "127.0.0.1:12345"
 	rec = httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	var notesRes struct {
@@ -213,6 +236,7 @@ func TestNotesAndZipDownload(t *testing.T) {
 	// 3. Upload two files and download all as ZIP
 	for _, name := range []string{"a.txt", "b.txt"} {
 		req = httptest.NewRequest(http.MethodPost, "/api/upload", strings.NewReader("conteudo-"+name))
+		req.RemoteAddr = "127.0.0.1:12345"
 		req.Header.Set("X-Filename", name)
 		rec = httptest.NewRecorder()
 		h.ServeHTTP(rec, req)
@@ -222,6 +246,7 @@ func TestNotesAndZipDownload(t *testing.T) {
 	}
 
 	req = httptest.NewRequest(http.MethodGet, "/api/download-all?type=received", nil)
+	req.RemoteAddr = "127.0.0.1:12345"
 	rec = httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
@@ -253,6 +278,7 @@ func TestApprovalFlow(t *testing.T) {
 	done := make(chan int, 1)
 	go func() {
 		req := httptest.NewRequest(http.MethodPost, "/api/upload", strings.NewReader("aprovado"))
+		req.RemoteAddr = "127.0.0.1:12345"
 		req.Header.Set("X-Filename", "ok.txt")
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, req)
@@ -263,6 +289,7 @@ func TestApprovalFlow(t *testing.T) {
 	deadline := time.Now().Add(2 * time.Second)
 	for time.Now().Before(deadline) {
 		req := httptest.NewRequest(http.MethodGet, "/api/pending", nil)
+		req.RemoteAddr = "127.0.0.1:12345"
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, req)
 		var res struct {
@@ -280,6 +307,7 @@ func TestApprovalFlow(t *testing.T) {
 	}
 
 	req := httptest.NewRequest(http.MethodPost, "/api/pending/decide?id="+pendingID+"&accept=true", nil)
+	req.RemoteAddr = "127.0.0.1:12345"
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
@@ -290,5 +318,63 @@ func TestApprovalFlow(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(dir, "Recebidos", "ok.txt")); err != nil {
 		t.Fatalf("expected ok.txt on disk: %v", err)
+	}
+}
+
+func TestAutoPinPersistenceAndLocalhostGuard(t *testing.T) {
+	dir := t.TempDir()
+	srv, err := New(Config{
+		Port:     8080,
+		BaseDir:  dir,
+		StaticFS: testStaticFS(),
+	})
+	if err != nil {
+		t.Fatalf("New server failed: %v", err)
+	}
+	h := srv.Handler()
+
+	// 1. Auto-generated 4-digit PIN must be visible only on localhost /api/info
+	req := httptest.NewRequest(http.MethodGet, "/api/info", nil)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	var remoteInfo map[string]any
+	_ = json.NewDecoder(rec.Body).Decode(&remoteInfo)
+	if _, hasPin := remoteInfo["pin"]; hasPin {
+		t.Fatalf("remote /api/info must not expose PIN")
+	}
+	if remoteInfo["pinRequired"] != true {
+		t.Fatalf("expected pinRequired=true by default")
+	}
+
+	// 2. Remote /host and /api/settings must return 403
+	for _, path := range []string{"/host", "/api/settings"} {
+		req = httptest.NewRequest(http.MethodGet, path, nil)
+		rec = httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		if rec.Code != http.StatusForbidden {
+			t.Fatalf("expected 403 for remote %s, got %d", path, rec.Code)
+		}
+	}
+
+	// 3. Localhost updates PIN to 9876 and new Server instance loads it
+	req = httptest.NewRequest(http.MethodPost, "/api/settings", strings.NewReader(`{"pin":"9876"}`))
+	req.RemoteAddr = "127.0.0.1:12345"
+	req.Header.Set("Content-Type", "application/json")
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("update pin failed: %d", rec.Code)
+	}
+
+	srv2, err := New(Config{
+		Port:     8080,
+		BaseDir:  dir,
+		StaticFS: testStaticFS(),
+	})
+	if err != nil {
+		t.Fatalf("reload server failed: %v", err)
+	}
+	if srv2.currentPin() != "9876" {
+		t.Fatalf("expected persisted PIN 9876, got %q", srv2.currentPin())
 	}
 }

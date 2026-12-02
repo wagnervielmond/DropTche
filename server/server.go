@@ -9,6 +9,7 @@ import (
 	"io"
 	"io/fs"
 	"mime"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -50,6 +51,7 @@ type Server struct {
 	clients         map[chan string]struct{}
 	notes           []NoteEntry
 	pending         map[string]*PendingItem
+	pin             string
 	requireApproval bool
 }
 
@@ -74,6 +76,7 @@ func New(cfg Config) (*Server, error) {
 		pending:         make(map[string]*PendingItem),
 		requireApproval: cfg.RequireApproval,
 	}
+	s.loadOrInitConfig()
 	s.routes()
 	return s, nil
 }
@@ -92,6 +95,10 @@ func (s *Server) routes() {
 			return
 		}
 		if r.URL.Path == "/host" || r.URL.Path == "/host/" {
+			if !isLocalRequest(r) {
+				http.Error(w, "Painel administrativo disponível apenas no computador local (localhost)", http.StatusForbidden)
+				return
+			}
 			s.serveStaticFile(w, r, "host.html", "text/html; charset=utf-8")
 			return
 		}
@@ -106,15 +113,15 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("/api/info", s.handleInfo)
 	s.mux.HandleFunc("/api/qr.svg", s.handleQR)
 	s.mux.HandleFunc("/api/upload", s.requirePin(s.handleUpload("received")))
-	s.mux.HandleFunc("/api/share", s.requirePin(s.handleUpload("shared")))
+	s.mux.HandleFunc("/api/share", s.requireLocal(s.handleUpload("shared")))
 	s.mux.HandleFunc("/api/files", s.requirePin(s.handleListFiles))
 	s.mux.HandleFunc("/api/download", s.requirePin(s.handleDownload))
 	s.mux.HandleFunc("/api/download-all", s.requirePin(s.handleDownloadAll))
-	s.mux.HandleFunc("/api/delete", s.requirePin(s.handleDelete))
+	s.mux.HandleFunc("/api/delete", s.requireLocal(s.handleDelete))
 	s.mux.HandleFunc("/api/notes", s.requirePin(s.handleNotes))
-	s.mux.HandleFunc("/api/settings", s.requirePin(s.handleSettings))
-	s.mux.HandleFunc("/api/pending", s.requirePin(s.handlePending))
-	s.mux.HandleFunc("/api/pending/decide", s.requirePin(s.handlePendingDecide))
+	s.mux.HandleFunc("/api/settings", s.requireLocal(s.handleSettings))
+	s.mux.HandleFunc("/api/pending", s.requireLocal(s.handlePending))
+	s.mux.HandleFunc("/api/pending/decide", s.requireLocal(s.handlePendingDecide))
 	s.mux.HandleFunc("/api/events", s.requirePin(s.handleSSE))
 }
 
@@ -129,18 +136,46 @@ func (s *Server) serveStaticFile(w http.ResponseWriter, r *http.Request, name, c
 	_, _ = w.Write(data)
 }
 
+func isLocalRequest(r *http.Request) bool {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		host = r.RemoteAddr
+	}
+	ip := net.ParseIP(strings.TrimSpace(host))
+	return ip != nil && ip.IsLoopback()
+}
+
+func (s *Server) currentPin() string {
+	s.mu.Lock()
+	p := s.pin
+	s.mu.Unlock()
+	return p
+}
+
+func (s *Server) requireLocal(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if !isLocalRequest(r) {
+			writeJSON(w, http.StatusForbidden, map[string]string{
+				"error": "Acesso permitido apenas localmente",
+			})
+			return
+		}
+		next(w, r)
+	}
+}
+
 func (s *Server) requirePin(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		if s.cfg.Pin == "" {
+		activePin := s.currentPin()
+		if activePin == "" || isLocalRequest(r) {
 			next(w, r)
 			return
 		}
-		// Allow localhost host dashboard requests without prompting if desired, or check pin
 		pin := r.Header.Get("X-DropTche-Pin")
 		if pin == "" {
 			pin = r.URL.Query().Get("pin")
 		}
-		if subtle.ConstantTimeCompare([]byte(pin), []byte(s.cfg.Pin)) != 1 {
+		if subtle.ConstantTimeCompare([]byte(pin), []byte(activePin)) != 1 {
 			writeJSON(w, http.StatusUnauthorized, map[string]string{
 				"error": "PIN inválido ou ausente",
 			})
@@ -155,21 +190,26 @@ func (s *Server) handlePing(w http.ResponseWriter, r *http.Request) {
 		"status":      "ok",
 		"app":         "DropTche",
 		"version":     Version,
-		"pinRequired": s.cfg.Pin != "",
+		"pinRequired": s.currentPin() != "",
 	})
 }
 
 func (s *Server) handleInfo(w http.ResponseWriter, r *http.Request) {
 	info := GetNetInfo(s.cfg.Port)
-	writeJSON(w, http.StatusOK, map[string]any{
+	activePin := s.currentPin()
+	payload := map[string]any{
 		"hostname":    info.Hostname,
 		"mdnsUrl":     info.MDNSUrl,
 		"urls":        info.URLs,
 		"port":        info.Port,
-		"pinRequired": s.cfg.Pin != "",
+		"pinRequired": activePin != "",
 		"baseDir":     s.cfg.BaseDir,
 		"version":     Version,
-	})
+	}
+	if isLocalRequest(r) {
+		payload["pin"] = activePin
+	}
+	writeJSON(w, http.StatusOK, payload)
 }
 
 func (s *Server) handleQR(w http.ResponseWriter, r *http.Request) {
@@ -341,10 +381,14 @@ func (s *Server) streamToFile(ctx context.Context, dir, rawName, mediaType strin
 }
 
 func (s *Server) handleListFiles(w http.ResponseWriter, r *http.Request) {
-	received, err := listDirFiles(s.receivedDir, "received")
-	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
-		return
+	received := []FileEntry{}
+	if isLocalRequest(r) {
+		var err error
+		received, err = listDirFiles(s.receivedDir, "received")
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
+			return
+		}
 	}
 	shared, err := listDirFiles(s.sharedDir, "shared")
 	if err != nil {
@@ -394,6 +438,10 @@ func (s *Server) handleDownload(w http.ResponseWriter, r *http.Request) {
 
 	dir := s.sharedDir
 	if kind == "received" {
+		if !isLocalRequest(r) {
+			http.Error(w, "Acesso permitido apenas localmente", http.StatusForbidden)
+			return
+		}
 		dir = s.receivedDir
 	}
 
@@ -428,6 +476,10 @@ func (s *Server) handleDelete(w http.ResponseWriter, r *http.Request) {
 	}
 	dir := s.sharedDir
 	if kind == "received" {
+		if !isLocalRequest(r) {
+			http.Error(w, "Acesso permitido apenas localmente", http.StatusForbidden)
+			return
+		}
 		dir = s.receivedDir
 	}
 	if err := os.Remove(filepath.Join(dir, name)); err != nil {

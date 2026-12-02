@@ -46,6 +46,22 @@
       </div>
     </section>
 
+    <section class="card">
+      <div class="card-title">
+        <span>🔒 Segurança &amp; PIN de Acesso</span>
+        <span id="pin-status-badge" class="badge">Carregando...</span>
+      </div>
+      <p class="subtitle" style="margin-bottom: 10px;">
+        O QR Code acima já inclui o PIN automaticamente. Sua pasta <strong>Recebidos</strong> e este painel só abrem neste computador (<code>localhost</code>).
+      </p>
+      <form id="pin-manage-form" class="pin-box" style="flex-wrap: wrap;">
+        <input id="pin-manage-input" class="pin-input" type="text" inputmode="numeric" maxlength="16" placeholder="Novo PIN (ex: 1234)" />
+        <button class="btn btn-primary" type="submit">Salvar PIN</button>
+        <button id="gen-pin-btn" class="btn" type="button">🎲 Gerar novo</button>
+        <button id="disable-pin-btn" class="btn btn-danger" type="button">Desativar PIN</button>
+      </form>
+    </section>
+
     <section id="pending-card" class="card pending-card hidden">
       <div class="card-title">🔔 Solicitações aguardando sua aprovação</div>
       <div id="pending-list" class="file-list"></div>
