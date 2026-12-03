@@ -222,8 +222,8 @@
     <li>No iPhone ou Mac, acesse o link do Atalho pronto:<br />
       <code>https://www.icloud.com/shortcuts/94600ff6b59244b999517dc3d7df14b5</code>
     </li>
-    <li>Toque em <strong>Configurar Atalho</strong> e cole a URL de upload exibida no painel do seu Windows (na aba <em>Como criar Atalho no iPhone</em>), no formato:<br />
-      <code>http://SEU-IP:8080/api/upload</code> (ex: <code>http://192.168.1.50:8080/api/upload</code>).
+    <li>Toque em <strong>Configurar Atalho</strong> e cole a URL de upload exibida no painel do seu Windows (na aba <em>Como criar Atalho no iPhone</em>), já com o PIN no final:<br />
+      <code>http://SEU-IP:8080/api/upload?pin=SEU-PIN</code> (ex: <code>http://192.168.1.50:8080/api/upload?pin=1234</code>).
     </li>
     <li>Pronto! Agora, em qualquer foto, PDF, vídeo ou arquivo, toque em <strong>Compartilhar → DropTche</strong>.</li>
   </ol>
@@ -256,8 +256,8 @@
         <td>Quando ativado no painel do Windows, exibe um alerta <em>Aceitar / Recusar</em> antes de salvar qualquer arquivo recebido.</td>
       </tr>
       <tr>
-        <td><strong>Proteção por PIN</strong></td>
-        <td>Opcional via linha de comando (<code>droptche.exe -pin 1234</code>), exigindo o código para uploads e downloads.</td>
+        <td><strong>Segurança por PIN e Localhost</strong></td>
+        <td>Gera um PIN de 4 dígitos automático (gerenciável no painel <code>/host</code>) e restringe o acesso ao painel e à pasta <code>Recebidos</code> apenas ao próprio computador (<code>localhost</code>).</td>
       </tr>
     </tbody>
   </table>

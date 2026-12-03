@@ -42,9 +42,13 @@
     <section class="card">
       <div class="card-title">1. Copie a URL do seu computador</div>
       <p class="subtitle" style="margin-bottom: 10px;">
-        Você vai colar uma destas URLs no passo <strong>Obter Conteúdo de URL</strong> do seu iPhone.
-        Se abrir esta página direto no Safari do iPhone, é só tocar em <strong>Copiar</strong>:
+        Você vai colar uma destas URLs na configuração do Atalho (ou no passo <strong>Obter Conteúdo de URL</strong>).
+        Se o servidor estiver com PIN ativo, informe o PIN abaixo para gerar as URLs já prontas:
       </p>
+      <div id="shortcut-pin-box" class="pin-box hidden" style="margin-bottom: 12px;">
+        <input id="shortcut-pin-input" class="pin-input" type="text" inputmode="numeric" placeholder="Digite o PIN do PC" />
+        <span class="subtitle">As URLs abaixo são atualizadas na hora</span>
+      </div>
       <div id="upload-urls" class="url-list">
         <div class="empty">Carregando endereços deste computador...</div>
       </div>
@@ -127,7 +131,7 @@
           <div class="step-body">
             Na ação <strong>Obter Conteúdo de URL</strong>:
             <ul>
-              <li><strong>URL:</strong> toque em <em>URL</em> e cole o endereço <code>.../api/upload</code> copiado lá em cima.</li>
+              <li><strong>URL:</strong> toque em <em>URL</em> e cole o endereço copiado lá em cima (ex: <code>http://192.168.1.50:8080/api/upload?pin=1234</code>).</li>
               <li>Toque na setinha <span class="kbd">&gt;</span> (ou "Mostrar Mais") ao lado da URL para abrir as opções escondidas.</li>
               <li><strong>Método:</strong> toque em <em>GET</em> e mude para <span class="kbd">POST</span>.</li>
               <li><strong>Cabeçalhos:</strong> toque em <strong>Adicionar novo cabeçalho</strong>:
@@ -182,6 +186,10 @@
   <script>
     (async function () {
       const container = document.getElementById("upload-urls");
+      const pinBox = document.getElementById("shortcut-pin-box");
+      const pinInput = document.getElementById("shortcut-pin-input");
+      const urlParams = new URLSearchParams(window.location.search);
+
       try {
         const res = await fetch("/api/info");
         const info = await res.json();
@@ -190,25 +198,48 @@
           container.innerHTML = '<div class="empty">Nenhum endereço de rede detectado.</div>';
           return;
         }
-        container.innerHTML = "";
-        const pinSuffix = info.pin ? `?pin=${encodeURIComponent(info.pin)}` : "";
-        bases.forEach((base) => {
-          const uploadUrl = base.replace(/\/$/, "") + "/api/upload" + pinSuffix;
-          const pill = document.createElement("div");
-          pill.className = "url-pill";
-          const span = document.createElement("span");
-          span.textContent = uploadUrl;
-          const btn = document.createElement("button");
-          btn.className = "btn btn-primary";
-          btn.textContent = "Copiar";
-          btn.onclick = () => {
-            navigator.clipboard?.writeText(uploadUrl);
-            btn.textContent = "Copiado!";
-            setTimeout(() => (btn.textContent = "Copiar"), 1500);
-          };
-          pill.append(span, btn);
-          container.appendChild(pill);
-        });
+
+        let currentPin =
+          info.pin ||
+          urlParams.get("pin") ||
+          localStorage.getItem("droptche_pin") ||
+          "";
+
+        if (info.pinRequired && pinBox && pinInput) {
+          pinBox.classList.remove("hidden");
+          pinInput.value = currentPin;
+          pinInput.addEventListener("input", () => {
+            currentPin = pinInput.value.trim();
+            if (currentPin) {
+              localStorage.setItem("droptche_pin", currentPin);
+            }
+            renderUrls();
+          });
+        }
+
+        function renderUrls() {
+          container.innerHTML = "";
+          const pinSuffix = currentPin ? `?pin=${encodeURIComponent(currentPin)}` : "";
+          bases.forEach((base) => {
+            const uploadUrl = base.replace(/\/$/, "") + "/api/upload" + pinSuffix;
+            const pill = document.createElement("div");
+            pill.className = "url-pill";
+            const span = document.createElement("span");
+            span.textContent = uploadUrl;
+            const btn = document.createElement("button");
+            btn.className = "btn btn-primary";
+            btn.textContent = "Copiar";
+            btn.onclick = () => {
+              navigator.clipboard?.writeText(uploadUrl);
+              btn.textContent = "Copiado!";
+              setTimeout(() => (btn.textContent = "Copiar"), 1500);
+            };
+            pill.append(span, btn);
+            container.appendChild(pill);
+          });
+        }
+
+        renderUrls();
       } catch (e) {
         container.innerHTML = '<div class="empty">Erro ao carregar endereços.</div>';
       }

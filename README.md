@@ -22,7 +22,7 @@ Para enviar fotos/arquivos direto do menu **Compartilhar** do iPhone ou das **A�
 
 ### Instalação rápida (1 toque via iCloud)
 1. Abra o link no iPhone ou Mac: https://www.icloud.com/shortcuts/94600ff6b59244b999517dc3d7df14b5
-2. Na tela de configuração do atalho, cole a URL `/api/upload` do seu PC (ex: `http://192.168.x.x:8080/api/upload`).
+2. Na tela de configuração do atalho, cole a URL `/api/upload` já com o PIN exibida no painel do seu PC (ex: `http://192.168.x.x:8080/api/upload?pin=1234`).
 3. Pronto! Agora qualquer foto, PDF, vídeo ou arquivo aparece com a opção **DropTche** no menu **Compartilhar**.
 
 ### Ou crie manualmente (passo a passo)
@@ -32,7 +32,7 @@ Para enviar fotos/arquivos direto do menu **Compartilhar** do iPhone ou das **A�
 3. Adicione as ações:
    - **Repetir com cada item** em `Entrada de Atalho`
    - **Obter Conteúdo de URL**:
-     - **URL:** `http://<SEU_HOSTNAME>.local:8080/api/upload` (ou use o IP fixo da sua rede, ex: `http://192.168.1.50:8080/api/upload`)
+     - **URL:** `http://192.168.1.50:8080/api/upload?pin=1234` (copie a URL com o PIN direto da tela `/atalho` do seu PC)
      - **Método:** `POST`
      - **Cabeçalhos:** `X-Filename` = `Item de Repetição (Nome)` *(e `X-DropTche-Pin` se usar `-pin`)*
      - **Corpo da Solicitação:** `Arquivo` -> `Item de Repetição`
