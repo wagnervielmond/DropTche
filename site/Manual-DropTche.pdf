@@ -5,103 +5,111 @@
 3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj
 5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >> endobj
-6 0 obj << /Length 5996 >> stream
+6 0 obj << /Length 5723 >> stream
 0.060 0.090 0.160 rg 48.0 698.0 499.0 92.0 re f
 0.220 0.740 0.970 rg 48.0 698.0 6.0 92.0 re f
 BT /F2 20.0 Tf 0.970 0.980 0.990 rg 1 0 0 1 68.0 758.0 Tm (Manual do Usuário — DropTche) Tj ET
-BT /F1 10.8 Tf 0.800 0.840 0.900 rg 1 0 0 1 68.0 736.0 Tm (Transferência local sem limites entre iPhone, Mac, Windows e Android) Tj ET
+BT /F1 10.5 Tf 0.800 0.840 0.900 rg 1 0 0 1 68.0 736.0 Tm (Transferência local sem limites entre iPhone, Mac, Windows, Linux e Android) Tj ET
 BT /F2 9.2 Tf 0.490 0.830 0.990 rg 1 0 0 1 68.0 716.0 Tm (Versão 0.2.0  |  100% Local  |  PIN Automático  |  Gratuito) Tj ET
 BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 670.0 Tm (1. Visão Geral e Requisitos) Tj ET
 0.820 0.860 0.910 rg 48.0 664.0 499.0 1.2 re f
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 48.0 650.0 Tm (O DropTche transforma o seu computador Windows em um servidor local de alta velocidade. Os demais) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 48.0 635.5 Tm (dispositivos \(iPhone, iPad, Mac e Android\) conectam-se diretamente a ele pela rede Wi-Fi interna,) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 48.0 621.0 Tm (sem enviar dados para a internet e sem limite de tamanho.) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 602.5 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 602.5 Tm (Mesma rede: todos os dispositivos devem estar no mesmo Wi-Fi ou rede local.) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 586.0 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 586.0 Tm (Windows 10 ou 11 \(64 bits\): executa o receptor \(na bandeja do sistema ou como Serviço\).) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 569.5 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 569.5 Tm (iPhone, Mac e Android: não exigem instalação de aplicativos de terceiros.) Tj ET
-BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 543.0 Tm (2. Instalação no Windows) Tj ET
-0.820 0.860 0.910 rg 48.0 537.0 499.0 1.2 re f
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 523.0 Tm (1. ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 523.0 Tm (Execute o instalador DropTche-Setup-0.2.0.exe.) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 506.5 Tm (2. ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 506.5 Tm (Escolha como prefere rodar o DropTche durante a instalação:) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 490.0 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 490.0 Tm (Modo Bandeja \(Recomendado\): ícone ao lado do relógio \(System Tray\). Clique esquerdo abre o) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 475.5 Tm (painel; direito abre Recebidos, Iniciar com o Windows ou Sair.) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 459.0 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 459.0 Tm (Modo Serviço do Windows: roda em segundo plano no Services.msc mesmo sem usuário logado \(sem) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 444.5 Tm (ícone na bandeja\).) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 428.0 Tm (3. ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 428.0 Tm (Deixe marcada a opção 'Liberar porta 8080 no Firewall do Windows'.) Tj ET
-0.940 0.980 1.000 rg 1 w 0.730 0.900 0.990 RG 48.0 332.0 499.0 79.5 re B
-BT /F2 10.2 Tf 0.060 0.090 0.160 rg 1 0 0 1 60.0 393.5 Tm (Onde ficam os arquivos salvos no Windows?) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 377.5 Tm (• Modo Bandeja: C:\\Users\\SeuUsuario\\Downloads\\DropTche\\Recebidos \(e) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 363.0 Tm (Compartilhados\)) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 348.5 Tm (• Modo Serviço: C:\\Users\\Public\\Downloads\\DropTche\\Recebidos \(e Compartilhados\)) Tj ET
-BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 312.0 Tm (3. Como usar no iPhone e Mac) Tj ET
-0.820 0.860 0.910 rg 48.0 306.0 499.0 1.2 re f
-BT /F2 11.0 Tf 0.120 0.160 0.230 rg 1 0 0 1 48.0 288.0 Tm (Opção A: Pelo Navegador \(Zero Configuração\)) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 273.0 Tm (1. ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 273.0 Tm (Abra o painel no Windows \(http://localhost:8080/host ou clique no ícone da bandeja\).) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 256.5 Tm (2. ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 256.5 Tm (Aponte a câmera do iPhone para o QR Code na tela \(ele já inclui o PIN automaticamente\) e abra) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 242.0 Tm (no Safari.) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 225.5 Tm (3. ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 225.5 Tm (Toque na área de envio para selecionar fotos, vídeos ou documentos, ou baixe arquivos de) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 211.0 Tm (Compartilhados.) Tj ET
-BT /F2 11.0 Tf 0.120 0.160 0.230 rg 1 0 0 1 48.0 190.5 Tm (Opção B: Pelo Menu Compartilhar — estilo AirDrop \(Atalho Nativo\)) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 175.5 Tm (1. ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 175.5 Tm (No iPhone ou Mac, acesse o link do Atalho pronto:) Tj ET
-BT /F3 9.6 Tf 0.010 0.410 0.630 rg 1 0 0 1 68.0 159.0 Tm (https://www.icloud.com/shortcuts/94600ff6b59244b999517dc3d7df14b5) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 140.5 Tm (2. ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 140.5 Tm (Na tela de configuração do Atalho, cole a URL /api/upload já com o PIN exibida no painel do) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 126.0 Tm (seu Windows \(ex: http://192.168.1.50:8080/api/upload?pin=1234\).) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 109.5 Tm (3. ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 109.5 Tm (Pronto! Em qualquer foto, PDF ou vídeo, toque em Compartilhar -> DropTche.) Tj ET
-BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 83.0 Tm (4. Como usar no Android) Tj ET
-0.820 0.860 0.910 rg 48.0 77.0 499.0 1.2 re f
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 48.0 650.0 Tm (O DropTche transforma um computador \(Windows ou Linux\) em um servidor local de alta velocidade.) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 48.0 635.5 Tm (Os demais dispositivos \(iPhone, iPad, Mac, Android e outros PCs\) conectam-se diretamente a ele) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 48.0 621.0 Tm (pela rede Wi-Fi interna, sem enviar dados para a internet e sem limite de tamanho.) Tj ET
+0.940 0.980 1.000 rg 1 w 0.730 0.900 0.990 RG 48.0 523.0 499.0 79.5 re B
+BT /F2 10.2 Tf 0.060 0.090 0.160 rg 1 0 0 1 60.0 584.5 Tm (Regra simples: instale o servidor em APENAS UM computador) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 568.5 Tm (Você escolhe instalar no Windows OU no Linux. Se você já tem o DropTche instalado) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 554.0 Tm (no Windows, não precisa instalar nada no Linux \(basta abrir o endereço pelo) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 539.5 Tm (navegador do Linux\) — e vice-versa!) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 513.0 Tm (• ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 513.0 Tm (Mesma rede: todos os dispositivos devem estar no mesmo Wi-Fi ou rede local.) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 496.5 Tm (• ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 496.5 Tm (Windows 10/11 ou Linux \(64 bits\): executa o servidor receptor.) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 480.0 Tm (• ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 480.0 Tm (iPhone, Mac, Android e demais PCs: não exigem instalação de aplicativos de terceiros.) Tj ET
+BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 453.5 Tm (2. Instalação do Servidor \(Windows ou Linux\)) Tj ET
+0.820 0.860 0.910 rg 48.0 447.5 499.0 1.2 re f
+BT /F2 11.0 Tf 0.120 0.160 0.230 rg 1 0 0 1 48.0 429.5 Tm (2.1 No Windows) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 414.5 Tm (1. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 414.5 Tm (Execute o instalador DropTche-Setup-0.2.0.exe.) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 398.0 Tm (2. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 398.0 Tm (Escolha rodar na Bandeja do Sistema \(System Tray, recomendado\) ou como Serviço do Windows) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 383.5 Tm (\(Services.msc\).) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 367.0 Tm (3. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 367.0 Tm (Deixe marcada a opção 'Liberar porta 8080 no Firewall do Windows'.) Tj ET
+BT /F2 11.0 Tf 0.120 0.160 0.230 rg 1 0 0 1 48.0 346.5 Tm (2.2 No Linux \(opcional, caso não use servidor Windows\)) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 331.5 Tm (1. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 331.5 Tm (Baixe droptche-linux-amd64 e execute: chmod +x droptche-linux-amd64 && ./droptche-linux-amd64) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 315.0 Tm (2. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 315.0 Tm (Para rodar em segundo plano via systemd, execute installer/install-linux.sh \(disponível no) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 300.5 Tm (GitHub\).) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 284.0 Tm (3. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 284.0 Tm (Se usar Firewall \(ufw\), libere a porta 8080: sudo ufw allow 8080/tcp) Tj ET
+0.940 0.980 1.000 rg 1 w 0.730 0.900 0.990 RG 48.0 188.0 499.0 79.5 re B
+BT /F2 10.2 Tf 0.060 0.090 0.160 rg 1 0 0 1 60.0 249.5 Tm (Onde ficam os arquivos salvos?) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 233.5 Tm (• Windows \(Bandeja\) e Linux: Downloads/DropTche/Recebidos \(e Compartilhados\)) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 219.0 Tm (• Windows \(Serviço\): C:\\Users\\Public\\Downloads\\DropTche\\Recebidos \(e) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 204.5 Tm (Compartilhados\)) Tj ET
+BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 168.0 Tm (3. Como usar no iPhone e Mac) Tj ET
+0.820 0.860 0.910 rg 48.0 162.0 499.0 1.2 re f
+BT /F2 11.0 Tf 0.120 0.160 0.230 rg 1 0 0 1 48.0 144.0 Tm (Opção A: Pelo Navegador \(Zero Configuração\)) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 129.0 Tm (1. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 129.0 Tm (Abra o painel no servidor \(http://localhost:8080/host\).) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 112.5 Tm (2. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 112.5 Tm (Aponte a câmera do iPhone para o QR Code na tela \(ele já inclui o PIN automaticamente\) e abra) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 98.0 Tm (no Safari.) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 81.5 Tm (3. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 81.5 Tm (Toque na área de envio para selecionar fotos, vídeos ou documentos, ou baixe arquivos de) Tj ET
 BT /F1 8.5 Tf 0.40 0.45 0.55 rg 1 0 0 1 48 28 Tm (DropTche v0.2.0 - Manual do Usuário | Página 1 de 2) Tj ET
 endstream endobj
 7 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >> endobj
-8 0 obj << /Length 3849 >> stream
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 790.0 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 790.0 Tm (Escaneie o QR Code na tela do Windows e abra no Google Chrome \(o PIN já entra) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 775.5 Tm (automaticamente\).) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 759.0 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 759.0 Tm (Dica: no Chrome, toque em \(3 pontos\) -> 'Adicionar à tela inicial' para criar um ícone direto) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 744.5 Tm (igual a um aplicativo.) Tj ET
-BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 718.0 Tm (5. Segurança e Recursos do Painel) Tj ET
-0.820 0.860 0.910 rg 48.0 712.0 499.0 1.2 re f
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 698.0 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 698.0 Tm (PIN automático e gerenciável: na primeira execução o DropTche cria um PIN de 4 dígitos \(salvo) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 683.5 Tm (em droptche.json\). Você pode alterar, gerar novo ou desativar no painel /host.) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 667.0 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 667.0 Tm (Pasta Recebidos protegida: o painel /host e os arquivos em Recebidos só podem ser acessados) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 652.5 Tm (pelo próprio PC \(localhost\), garantindo privacidade em redes compartilhadas.) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 636.0 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 636.0 Tm (Texto / Links rápidos: envie links, senhas ou textos curtos entre celular e PC em tempo real,) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 621.5 Tm (com botão Copiar e Abrir.) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 605.0 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 605.0 Tm (Baixar tudo \(.zip\): empacota todos os arquivos da lista em um único .zip em streaming.) Tj ET
-BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 588.5 Tm (• ) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 588.5 Tm (Exigir aprovação: quando ativado no painel do Windows, pede Aceitar / Recusar antes de salvar) Tj ET
-BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 574.0 Tm (arquivos recebidos.) Tj ET
-BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 547.5 Tm (6. Solução de Problemas) Tj ET
-0.820 0.860 0.910 rg 48.0 541.5 499.0 1.2 re f
-1.000 0.980 0.920 rg 1 w 0.980 0.850 0.450 RG 48.0 361.0 499.0 166.5 re B
-BT /F2 10.2 Tf 0.060 0.090 0.160 rg 1 0 0 1 60.0 509.5 Tm (Dicas rápidas de conexão e PIN) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 493.5 Tm (1. Confirme se ambos estão no mesmo Wi-Fi \(evite redes de visitantes com) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 479.0 Tm (isolamento de clientes\).) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 464.5 Tm (2. No Windows, abra http://localhost:8080/host para confirmar o IP atual e o PIN) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 450.0 Tm (ativo.) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 435.5 Tm (3. Se o Atalho no iPhone/MacBook parar de enviar após atualizar, inclua ?pin=SEU-) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 421.0 Tm (PIN no final da URL.) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 406.5 Tm (4. Se o Windows classificou a rede como Pública ou Domínio, abra o CMD como) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 392.0 Tm (Administrador e rode:) Tj ET
-BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 377.5 Tm (   netsh advfirewall firewall set rule name="DropTche \(HTTP 8080\)" new profile=any) Tj ET
+8 0 obj << /Length 5009 >> stream
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 790.0 Tm (Compartilhados.) Tj ET
+BT /F2 11.0 Tf 0.120 0.160 0.230 rg 1 0 0 1 48.0 769.5 Tm (Opção B: Pelo Menu Compartilhar — estilo AirDrop \(Atalho Nativo\)) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 754.5 Tm (1. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 754.5 Tm (No iPhone ou Mac, acesse o link do Atalho pronto:) Tj ET
+BT /F3 9.6 Tf 0.010 0.410 0.630 rg 1 0 0 1 68.0 738.0 Tm (https://www.icloud.com/shortcuts/94600ff6b59244b999517dc3d7df14b5) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 719.5 Tm (2. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 719.5 Tm (Na tela de configuração do Atalho, cole a URL /api/upload já com o PIN exibida no painel do) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 705.0 Tm (servidor \(ex: http://192.168.1.50:8080/api/upload?pin=1234\).) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 688.5 Tm (3. ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 688.5 Tm (Pronto! Em qualquer foto, PDF ou vídeo, toque em Compartilhar -> DropTche.) Tj ET
+BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 662.0 Tm (4. Como usar no Android) Tj ET
+0.820 0.860 0.910 rg 48.0 656.0 499.0 1.2 re f
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 642.0 Tm (• ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 642.0 Tm (Escaneie o QR Code na tela do servidor e abra no Google Chrome \(o PIN já entra) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 627.5 Tm (automaticamente\).) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 611.0 Tm (• ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 611.0 Tm (Dica: no Chrome, toque em \(3 pontos\) -> 'Adicionar à tela inicial' para criar um ícone direto) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 596.5 Tm (igual a um aplicativo.) Tj ET
+BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 570.0 Tm (5. Segurança e Recursos do Painel) Tj ET
+0.820 0.860 0.910 rg 48.0 564.0 499.0 1.2 re f
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 550.0 Tm (• ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 550.0 Tm (PIN automático e gerenciável: na primeira execução o DropTche cria um PIN de 4 dígitos \(salvo) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 535.5 Tm (em droptche.json\). Você pode alterar, gerar novo ou desativar no painel /host.) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 519.0 Tm (• ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 519.0 Tm (Pasta Recebidos protegida: o painel /host e os arquivos em Recebidos só podem ser acessados) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 504.5 Tm (pelo próprio PC servidor \(localhost\), garantindo privacidade em redes compartilhadas.) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 488.0 Tm (• ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 488.0 Tm (Texto / Links rápidos: envie links, senhas ou textos curtos entre celular e PC em tempo real,) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 473.5 Tm (com botão Copiar e Abrir.) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 457.0 Tm (• ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 457.0 Tm (Baixar tudo \(.zip\): empacota todos os arquivos da lista em um único .zip em streaming.) Tj ET
+BT /F2 10.2 Tf 0.010 0.520 0.780 rg 1 0 0 1 54.0 440.5 Tm (• ) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 440.5 Tm (Exigir aprovação: quando ativado no painel /host, pede Aceitar / Recusar antes de salvar) Tj ET
+BT /F1 10.2 Tf 0.200 0.250 0.330 rg 1 0 0 1 68.0 426.0 Tm (arquivos recebidos.) Tj ET
+BT /F2 13.5 Tf 0.060 0.090 0.160 rg 1 0 0 1 48.0 399.5 Tm (6. Solução de Problemas) Tj ET
+0.820 0.860 0.910 rg 48.0 393.5 499.0 1.2 re f
+1.000 0.980 0.920 rg 1 w 0.980 0.850 0.450 RG 48.0 227.5 499.0 152.0 re B
+BT /F2 10.2 Tf 0.060 0.090 0.160 rg 1 0 0 1 60.0 361.5 Tm (Dicas rápidas de conexão e PIN) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 345.5 Tm (1. Confirme se ambos estão no mesmo Wi-Fi \(evite redes de visitantes com) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 331.0 Tm (isolamento de clientes\).) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 316.5 Tm (2. No servidor, abra http://localhost:8080/host para confirmar o IP atual e o PIN) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 302.0 Tm (ativo.) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 287.5 Tm (3. Se o Atalho no iPhone/MacBook parar de enviar após atualizar, inclua ?pin=SEU-) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 273.0 Tm (PIN no final da URL.) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 258.5 Tm (4. No Windows, se a rede estiver como Pública/Domínio, rode como Administrador:) Tj ET
+BT /F1 9.6 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 244.0 Tm (   netsh advfirewall firewall set rule name="DropTche \(HTTP 8080\)" new profile=any) Tj ET
 BT /F1 8.5 Tf 0.40 0.45 0.55 rg 1 0 0 1 48 28 Tm (DropTche v0.2.0 - Manual do Usuário | Página 2 de 2) Tj ET
 endstream endobj
 9 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >> endobj
@@ -114,10 +122,10 @@ xref
 0000000224 00000 n 
 0000000326 00000 n 
 0000000421 00000 n 
-0000006469 00000 n 
-0000006615 00000 n 
-0000010516 00000 n 
+0000006196 00000 n 
+0000006342 00000 n 
+0000011403 00000 n 
 trailer << /Size 10 /Root 1 0 R >>
 startxref
-10662
+11549
 %%EOF

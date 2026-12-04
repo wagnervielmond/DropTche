@@ -181,17 +181,21 @@
 
   <h2>1. Visão Geral e Requisitos</h2>
   <p>
-    O <strong>DropTche</strong> transforma o seu computador Windows em um receptor/servidor local rápido e seguro.
-    Os demais dispositivos (iPhone, iPad, Mac e Android) conectam-se diretamente a ele pela sua rede Wi-Fi interna,
+    O <strong>DropTche</strong> transforma um computador (<strong>Windows ou Linux</strong>) em um receptor/servidor local rápido e seguro.
+    Os demais dispositivos (iPhone, iPad, Mac, Android e outros PCs) conectam-se diretamente a ele pela sua rede Wi-Fi interna,
     sem precisar enviar arquivos para a internet e sem limite de tamanho.
   </p>
+  <div class="box box-info">
+    <strong>Regra simples:</strong> Você só precisa instalar o servidor em <strong>UM computador</strong> (Windows <strong>ou</strong> Linux). Se você já tem o DropTche instalado no Windows, <strong>não precisa instalar nada no Linux</strong> (basta abrir o endereço pelo navegador do Linux) — e vice-versa!
+  </div>
   <ul>
     <li><strong>Mesma rede:</strong> Todos os dispositivos devem estar conectados ao mesmo Wi-Fi ou rede local.</li>
-    <li><strong>Windows 10 ou 11 (64 bits):</strong> Executa o aplicativo receptor (na bandeja do sistema ou como Serviço).</li>
-    <li><strong>iPhone / Mac / Android:</strong> Não exigem instalação de aplicativos de terceiros.</li>
+    <li><strong>Windows 10/11 ou Linux (64 bits):</strong> Executa o servidor receptor.</li>
+    <li><strong>iPhone / Mac / Android / demais PCs:</strong> Não exigem instalação de aplicativos de terceiros.</li>
   </ul>
 
-  <h2>2. Instalação no Windows</h2>
+  <h2>2. Instalação do Servidor (Windows ou Linux)</h2>
+  <h3>2.1 No Windows</h3>
   <ol>
     <li>Execute o instalador <code>DropTche-Setup-0.2.0.exe</code>.</li>
     <li>Durante a instalação, você pode escolher como deseja rodar o DropTche:
@@ -203,10 +207,19 @@
     <li>Mantenha marcada a opção <strong>Liberar porta 8080 no Firewall do Windows</strong> para que o celular consiga enxergar o PC.</li>
   </ol>
 
+  <h3>2.2 No Linux (opcional, caso não use servidor Windows)</h3>
+  <ol>
+    <li>Baixe o binário <code>droptche-linux-amd64</code> e dê permissão de execução:<br />
+      <code>chmod +x droptche-linux-amd64 &amp;&amp; ./droptche-linux-amd64</code>
+    </li>
+    <li>Para rodar em segundo plano automaticamente via <code>systemd</code>, execute o script <code>installer/install-linux.sh</code> (disponível no GitHub).</li>
+    <li>Se usar Firewall (<code>ufw</code>), libere a porta 8080: <code>sudo ufw allow 8080/tcp</code>.</li>
+  </ol>
+
   <div class="box box-info">
     <strong>Onde ficam os arquivos?</strong><br />
-    • <strong>Modo Bandeja:</strong> <code>C:\Users\SeuUsuario\Downloads\DropTche\Recebidos</code> (e <code>Compartilhados</code>)<br />
-    • <strong>Modo Serviço:</strong> <code>C:\Users\Public\Downloads\DropTche\Recebidos</code>
+    • <strong>Windows (Bandeja) e Linux:</strong> <code>Downloads/DropTche/Recebidos</code> (e <code>Compartilhados</code>)<br />
+    • <strong>Windows (Serviço):</strong> <code>C:\Users\Public\Downloads\DropTche\Recebidos</code>
   </div>
 
   <h2>3. Como usar no iPhone e Mac</h2>

@@ -1,14 +1,26 @@
 # DropTche
 
-Transferência de arquivos **100% local**, sem limites de tamanho e gratuita entre **Mac / iPhone** e **Windows / Android**, sem precisar instalar aplicativos no Mac ou iPhone.
+Transferência de arquivos **100% local**, sem limites de tamanho e gratuita entre **Mac / iPhone / Android** e **Windows ou Linux**, sem precisar instalar aplicativos no Mac, iPhone ou Android.
 
-## Como testar no Windows agora
-1. Copie o arquivo `droptche.exe` para o Windows.
-2. Dê um duplo clique no `droptche.exe`.
+> **Importante:** Você só precisa instalar o servidor em **UM** computador (**Windows** *ou* **Linux**). Se já instalou no Windows, **não precisa instalar nada no Linux** (basta acessar pelo navegador) — e vice-versa!
+
+## Como usar no Windows
+1. Execute `DropTche-Setup-0.2.0.exe` (ou `droptche.exe`).
    - Se o **Firewall do Windows** perguntar na primeira execução, marque **Redes Privadas** e clique em **Permitir acesso**.
-3. O painel (`http://localhost:8080/host`) abrirá automaticamente com um **QR Code**.
-4. No **iPhone** ou **Mac** (no mesmo Wi-Fi), aponte a câmera para o QR Code ou abra o endereço exibido (ex: `http://192.168.x.x:8080`).
-5. Os arquivos recebidos ficam em `Downloads\DropTche\Recebidos`.
+2. O painel (`http://localhost:8080/host`) abrirá automaticamente com um **QR Code** e o **PIN automático**.
+3. No **iPhone**, **Mac** ou **Android** (no mesmo Wi-Fi), aponte a câmera para o QR Code ou abra o endereço exibido (ex: `http://192.168.x.x:8080`).
+4. Os arquivos recebidos ficam em `Downloads\DropTche\Recebidos`.
+
+## Como usar no Linux (caso não use servidor Windows)
+```bash
+chmod +x droptche-linux-amd64
+./droptche-linux-amd64
+```
+Ou para instalar como serviço em segundo plano (`systemd --user`):
+```bash
+chmod +x installer/install-linux.sh
+./installer/install-linux.sh
+```
 
 ### Opções de linha de comando (opcional)
 ```bat
